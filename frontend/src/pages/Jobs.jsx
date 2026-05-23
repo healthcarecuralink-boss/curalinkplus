@@ -17,20 +17,20 @@ export default function Jobs() {
   const [form, setForm] = useState({ nurse_id: '', patient_name: '', patient_address: '', patient_pincode: '500034', service_type: 'nurse', estimated_minutes: 30 })
 
   const fetch = () => {
-    axios.get(`${API_URL}/agency/jobs`).then(r => setJobs(r.data)).catch(() => {})
+    axios.get(`${API_URL}/partner/jobs`).then(r => setJobs(r.data)).catch(() => {})
     axios.get(`${API_URL}/nurses`).then(r => setNurses(r.data)).catch(() => {})
   }
   useEffect(() => { fetch() }, [])
 
   const assign = async (e) => {
     e.preventDefault()
-    await axios.post(`${API_URL}/agency/assign`, form)
+    await axios.post(`${API_URL}/partner/assign`, form)
     setShowAssign(false)
     fetch()
   }
 
   const complete = async (id) => {
-    await axios.patch(`${API_URL}/agency/jobs/${id}/complete`)
+    await axios.patch(`${API_URL}/partner/jobs/${id}/complete`)
     fetch()
   }
 

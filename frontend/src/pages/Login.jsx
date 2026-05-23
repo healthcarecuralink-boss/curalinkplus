@@ -21,10 +21,10 @@ export default function Login() {
       <div style={{ width: '100%', maxWidth: 400 }}>
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
           <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--navy)' }}>curalink<span style={{ color: 'var(--mint)' }}>plus</span></div>
-          <div style={{ fontSize: 14, color: 'var(--gray)', marginTop: 4 }}>Agency Operations Platform · Hyderabad</div>
+          <div style={{ fontSize: 14, color: 'var(--gray)', marginTop: 4 }}>Partner Operations Platform · Hyderabad</div>
         </div>
         <div className="card">
-          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, color: 'var(--navy)' }}>Sign in to your agency</div>
+          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, color: 'var(--navy)' }}>Sign in to your partner</div>
           {error && <div className="alert alert-error">{error}</div>}
           <form onSubmit={submit}>
             <div className="form-group">
@@ -42,7 +42,7 @@ export default function Login() {
             </button>
           </form>
           <p style={{ textAlign: 'center', marginTop: 16, fontSize: 13, color: 'var(--gray)' }}>
-            New agency? <Link to="/register" style={{ color: 'var(--blue)', fontWeight: 600 }}>Register here</Link>
+            New partner? <Link to="/register" style={{ color: 'var(--blue)', fontWeight: 600 }}>Register here</Link>
           </p>
         </div>
       </div>

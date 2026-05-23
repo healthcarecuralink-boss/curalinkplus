@@ -6,7 +6,7 @@ import { API_URL } from '../context/AuthContext'
 export default function NurseLocation() {
   const { token } = useParams()
   const [nurse, setNurse] = useState(null)
-  const [agency, setAgency] = useState(null)
+  const [partner, setPartner] = useState(null)
   const [status, setStatus] = useState('idle') // idle, sharing, error, stopped
   const [error, setError] = useState('')
   const [coords, setCoords] = useState(null)
@@ -14,8 +14,8 @@ export default function NurseLocation() {
 
   useEffect(() => {
     axios.get(`${API_URL}/location/nurse/${token}`)
-      .then(r => { setNurse(r.data.nurse); setAgency(r.data.agency) })
-      .catch(() => setError('Invalid link. Please ask your agency for a new link.'))
+      .then(r => { setNurse(r.data.nurse); setPartner(r.data.partner) })
+      .catch(() => setError('Invalid link. Please ask your partner for a new link.'))
   }, [token])
 
   const sendLocation = (lat, lng) => {
@@ -75,7 +75,7 @@ export default function NurseLocation() {
           curalink<span style={{ color: 'var(--mint)' }}>plus</span>
         </div>
         <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', marginBottom: 32 }}>
-          {agency?.name}
+          {partner?.name}
         </div>
 
         {/* Nurse info */}
@@ -93,7 +93,7 @@ export default function NurseLocation() {
         {status === 'idle' && (
           <div>
             <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.6)', marginBottom: 20, lineHeight: 1.6 }}>
-              Your agency needs to see your live location to assign you nearby jobs quickly.
+              Your partner needs to see your live location to assign you nearby jobs quickly.
               Tap the button below to start sharing.
             </div>
             <button onClick={startSharing}

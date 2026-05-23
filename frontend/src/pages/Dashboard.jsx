@@ -5,12 +5,12 @@ import { useAuth } from '../context/AuthContext'
 import { API_URL } from '../context/AuthContext'
 
 export default function Dashboard() {
-  const { agency } = useAuth()
+  const { partner } = useAuth()
   const [stats, setStats] = useState(null)
   const [nurses, setNurses] = useState([])
 
   useEffect(() => {
-    axios.get(`${API_URL}/agency/stats`).then(r => setStats(r.data)).catch(() => {})
+    axios.get(`${API_URL}/partner/stats`).then(r => setStats(r.data)).catch(() => {})
     axios.get(`${API_URL}/nurses`).then(r => setNurses(r.data)).catch(() => {})
   }, [])
 
@@ -20,8 +20,8 @@ export default function Dashboard() {
   return (
     <div className="container page">
       <div style={{ marginBottom: 24 }}>
-        <div className="page-title">Good morning, {agency?.name} 👋</div>
-        <div className="page-sub">Hyderabad Operations · {agency?.area} – {agency?.pincode}</div>
+        <div className="page-title">Good morning, {partner?.name} 👋</div>
+        <div className="page-sub">Hyderabad Operations · {partner?.area} – {partner?.pincode}</div>
       </div>
 
       {stats && (

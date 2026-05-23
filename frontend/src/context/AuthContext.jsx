@@ -5,14 +5,14 @@ const API = import.meta.env.VITE_API_URL || '/api'
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
-  const [agency, setAgency] = useState(null)
+  const [partner, setPartner] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const token = localStorage.getItem('clp_token')
-    const stored = localStorage.getItem('clp_agency')
+    const stored = localStorage.getItem('clp_partner')
     if (token && stored) {
-      setAgency(JSON.parse(stored))
+      setPartner(JSON.parse(stored))
       axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
     }
     setLoading(false)
@@ -20,33 +20,33 @@ export function AuthProvider({ children }) {
 
   const login = async (phone, password) => {
     const res = await axios.post(`${API}/auth/login`, { phone, password })
-    const { token, agency } = res.data
+    const { token, partner } = res.data
     localStorage.setItem('clp_token', token)
-    localStorage.setItem('clp_agency', JSON.stringify(agency))
+    localStorage.setItem('clp_partner', JSON.stringify(partner))
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
-    setAgency(agency)
-    return agency
+    setPartner(partner)
+    return partner
   }
 
   const register = async (data) => {
     const res = await axios.post(`${API}/auth/register`, data)
-    const { token, agency } = res.data
+    const { token, partner } = res.data
     localStorage.setItem('clp_token', token)
-    localStorage.setItem('clp_agency', JSON.stringify(agency))
+    localStorage.setItem('clp_partner', JSON.stringify(partner))
     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
-    setAgency(agency)
-    return agency
+    setPartner(partner)
+    return partner
   }
 
   const logout = () => {
     localStorage.removeItem('clp_token')
-    localStorage.removeItem('clp_agency')
+    localStorage.removeItem('clp_partner')
     delete axios.defaults.headers.common['Authorization']
-    setAgency(null)
+    setPartner(null)
   }
 
   return (
-    <AuthContext.Provider value={{ agency, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ partner, login, register, logout, loading }}>
       {children}
     </AuthContext.Provider>
   )

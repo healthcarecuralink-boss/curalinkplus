@@ -28,14 +28,14 @@ export default function Register() {
       <div style={{ width: '100%', maxWidth: 440 }}>
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--navy)' }}>curalink<span style={{ color: 'var(--mint)' }}>plus</span></div>
-          <div style={{ fontSize: 14, color: 'var(--gray)', marginTop: 4 }}>Register your agency · Hyderabad only</div>
+          <div style={{ fontSize: 14, color: 'var(--gray)', marginTop: 4 }}>Register your partner · Hyderabad only</div>
         </div>
         <div className="card">
-          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, color: 'var(--navy)' }}>Create Agency Account</div>
+          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 20, color: 'var(--navy)' }}>Create Partner Account</div>
           {error && <div className="alert alert-error">{error}</div>}
           <form onSubmit={submit}>
             <div className="form-group">
-              <label>Agency / Practice Name</label>
+              <label>Partner / Practice Name</label>
               <input className="form-control" placeholder="e.g. Hyderabad Home Nursing"
                 value={form.name} onChange={e => setForm({...form, name: e.target.value})} required />
             </div>
@@ -58,7 +58,7 @@ export default function Register() {
             </div>
             <div className="form-group">
               <label>Email (optional)</label>
-              <input className="form-control" type="email" placeholder="agency@email.com"
+              <input className="form-control" type="email" placeholder="partner@email.com"
                 value={form.email} onChange={e => setForm({...form, email: e.target.value})} />
             </div>
             <div className="form-group">

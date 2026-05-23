@@ -11,9 +11,9 @@ import Jobs from './pages/Jobs'
 import NurseLocation from './pages/NurseLocation'
 
 function Protected({ children }) {
-  const { agency, loading } = useAuth()
+  const { partner, loading } = useAuth()
   if (loading) return <div className="spinner" />
-  if (!agency) return <Navigate to="/login" />
+  if (!partner) return <Navigate to="/login" />
   return children
 }
 
