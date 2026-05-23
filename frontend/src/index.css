@@ -1,0 +1,100 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:   #0A1628;
+  --blue:   #1A56DB;
+  --mint:   #02C39A;
+  --light:  #F4F7FF;
+  --white:  #FFFFFF;
+  --gray:   #64748B;
+  --lgray:  #E2E8F0;
+  --text:   #1E293B;
+  --green:  #10B981;
+  --orange: #F59E0B;
+  --red:    #EF4444;
+  --font:   'DM Sans', sans-serif;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(26,86,219,0.08);
+}
+body { font-family: var(--font); background: var(--light); color: var(--text); min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font); cursor: pointer; border: none; }
+input, select, textarea { font-family: var(--font); }
+
+.navbar {
+  background: var(--navy); height: 56px; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 1000;
+}
+.navbar-brand { font-size: 20px; font-weight: 700; color: white; }
+.navbar-brand span { color: var(--mint); }
+.navbar-sub { font-size: 11px; color: rgba(255,255,255,0.4); margin-left: 4px; }
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-link { color: rgba(255,255,255,0.6); font-size: 13px; padding: 5px 12px; border-radius: 6px; transition: all 0.15s; }
+.nav-link:hover, .nav-link.active { color: white; background: rgba(255,255,255,0.1); }
+.nav-logout { color: #FDA4AF !important; background: none; border: none; cursor: pointer; font-family: var(--font); font-size: 13px; padding: 5px 12px; border-radius: 6px; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.page { padding: 24px 0 48px; }
+.page-title { font-size: 22px; font-weight: 700; color: var(--navy); }
+.page-sub { font-size: 14px; color: var(--gray); margin-top: 2px; }
+
+.card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 24px; }
+.stat { background: white; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border-left: 4px solid var(--blue); }
+.stat-num { font-size: 28px; font-weight: 700; color: var(--blue); }
+.stat-label { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; transition: all 0.15s; }
+.btn-primary { background: var(--blue); color: white; }
+.btn-primary:hover { background: #1447c0; }
+.btn-mint { background: var(--mint); color: white; }
+.btn-mint:hover { background: #01a882; }
+.btn-outline { background: transparent; border: 1.5px solid var(--blue); color: var(--blue); }
+.btn-danger { background: var(--red); color: white; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+.btn-full { width: 100%; justify-content: center; }
+
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.form-group label { font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.04em; }
+.form-control { padding: 10px 13px; border: 1.5px solid var(--lgray); border-radius: 8px; font-size: 14px; color: var(--text); outline: none; transition: border-color 0.15s; background: white; }
+.form-control:focus { border-color: var(--blue); }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-available { background: #D1FAE5; color: #065F46; }
+.badge-on_job { background: #FEF3C7; color: #92400E; }
+.badge-offline { background: #F1F5F9; color: #64748B; }
+
+.alert { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
+.alert-error { background: #FEE2E2; color: #991B1B; }
+
+.nurse-card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 14px; border-left: 4px solid var(--blue); transition: box-shadow 0.15s; }
+.nurse-card:hover { box-shadow: 0 4px 20px rgba(26,86,219,0.15); }
+.nurse-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+.nurse-name { font-size: 15px; font-weight: 700; color: var(--navy); }
+.nurse-meta { font-size: 12px; color: var(--gray); margin-top: 3px; display: flex; gap: 12px; flex-wrap: wrap; }
+.nurse-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+.map-wrap { height: 420px; border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--lgray); }
+
+.spinner { width: 32px; height: 32px; border: 3px solid var(--lgray); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 40px auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab { padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1.5px solid var(--lgray); background: white; color: var(--gray); transition: all 0.15s; }
+.tab.active { background: var(--blue); color: white; border-color: var(--blue); }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 16px; }
+.modal { background: white; border-radius: var(--radius); padding: 24px; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; }
+.modal-title { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.modal-sub { font-size: 13px; color: var(--gray); margin-bottom: 20px; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; background: var(--light); color: var(--blue); border: 1px solid var(--lgray); margin: 2px; }
+
+.location-link { background: var(--light); border: 1.5px dashed var(--blue); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--blue); word-break: break-all; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .nurse-card { flex-direction: column; }
+}
